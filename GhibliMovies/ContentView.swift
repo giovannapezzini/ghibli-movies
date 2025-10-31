@@ -8,14 +8,15 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var filmsViewModel = FilmsViewModel()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        List(filmsViewModel.films) {
+            Text($0.title)
         }
-        .padding()
+        .task {
+            await filmsViewModel.fetchFilms()
+        }
     }
 }
 
