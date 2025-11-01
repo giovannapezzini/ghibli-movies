@@ -13,11 +13,6 @@ struct MockGhibliService: GhibliService {
         let people: [Person]
     }
 
-    func fetchFilms() async throws -> [Film] {
-        let data = try loadSampleData()
-        return data.films
-    }
-
     private func loadSampleData() throws -> SampleData {
         guard let url = Bundle.main.url(forResource: "SampleData", withExtension: "json") else {
             throw APIError.invalidURL
@@ -31,6 +26,12 @@ struct MockGhibliService: GhibliService {
         } catch let error as URLError {
             throw APIError.networkError(error)
         }
+    }
+
+    // MARK: Protocol conformance
+    func fetchFilms() async throws -> [Film] {
+        let data = try loadSampleData()
+        return data.films
     }
 
     func fetchPerson(from urlString: String) async throws -> Person {
