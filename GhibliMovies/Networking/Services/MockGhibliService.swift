@@ -32,4 +32,9 @@ struct MockGhibliService: GhibliService {
             throw APIError.networkError(error)
         }
     }
+
+    func fetchPerson(from urlString: String) async throws -> Person {
+        let data = try loadSampleData()
+        return data.people.first!
+    }
 }
