@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var filmsViewModel = FilmsViewModel()
+    var filmsViewModel: FilmsViewModel
 
     var body: some View {
         NavigationStack {
@@ -35,5 +35,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    ContentView(filmsViewModel: .init(service: MockGhibliService()))
 }
