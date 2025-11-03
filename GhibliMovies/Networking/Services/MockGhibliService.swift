@@ -38,4 +38,10 @@ struct MockGhibliService: GhibliService {
         let data = try loadSampleData()
         return data.people.first!
     }
+
+    // MARK: Preview/testing only
+    func fetchFilm() -> Film {
+        let data = try! loadSampleData()
+        return data.films.first!
+    }
 }
