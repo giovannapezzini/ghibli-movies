@@ -20,8 +20,13 @@ struct FilmListView: View {
                     Text("Loading...")
                 }
             case .loaded(let films):
-                List(films) {
-                    Text($0.title)
+                List(films) { film in
+                    NavigationLink(value: film) {
+                        Text(film.title)
+                    }
+                }
+                .navigationDestination(for: Film.self) { film in
+                    FilmDetailView(film: film)
                 }
             case .error(let error):
                 Text(error)

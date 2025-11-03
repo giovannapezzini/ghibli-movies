@@ -8,11 +8,13 @@
 import SwiftUI
 
 struct FilmDetailView: View {
+    var film: Film
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Text(film.title)
     }
 }
 
 #Preview {
-    FilmDetailView()
+    FilmDetailView(film: MockGhibliService().fetchFilm())
 }
