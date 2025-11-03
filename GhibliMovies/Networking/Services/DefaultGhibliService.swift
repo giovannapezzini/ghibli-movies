@@ -34,6 +34,6 @@ struct DefaultGhibliService: GhibliService {
     }
 
     func fetchPerson(from urlString: String) async throws -> Person {
-        return try await fetch(from: "https://ghibliapi.vercel.app/people/\(urlString)")
+        return try await fetch(from: urlString)
     }
 }
