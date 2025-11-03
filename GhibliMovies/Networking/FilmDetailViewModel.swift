@@ -11,7 +11,14 @@ import Playgrounds
 
 @Observable
 class FilmDetailViewModel {
-    var people: [Person] = []
+    enum State: Equatable {
+        case idle
+        case loading
+        case loaded([Person])
+        case error(String)
+    }
+
+    var state: State = .idle
 
     private let service: GhibliService
 
@@ -20,7 +27,12 @@ class FilmDetailViewModel {
     }
 
     func fetch(for film: Film) async {
+        guard state != .loading else { return }
+        state = .loading
+
         do {
+            var loadedPeople: [Person] = []
+
             try await withThrowingTaskGroup(of: Person.self) { group in
                 for person in film.people {
                     group.addTask {
@@ -29,20 +41,36 @@ class FilmDetailViewModel {
                 }
                 
                 for try await person in group {
-                    people.append(person)
+                    loadedPeople.append(person)
                 }
             }
-        } catch {
             
+            state = .loaded(loadedPeople)
+        } catch let error as APIError {
+            state = .error(error.errorDescription ?? "Unknown error")
+        } catch {
+            state = .error("Unknown error")
         }
     }
 }
 
 #Playground {
-    let vm = FilmDetailViewModel()
-    let film = MockGhibliService().fetchFilm()
+    let mock = MockGhibliService()
+    let vm = FilmDetailViewModel(service: mock)
+    let film = mock.fetchFilm()
+    
     await vm.fetch(for: film)
-    for person in vm.people {
-        print(person)
+    
+    switch vm.state {
+    case .idle:
+        print("idle")
+    case .loading:
+        print("loading")
+    case .loaded(let people):
+        for person in people {
+            print(person)
+        }
+    case .error(let error):
+        print(error)
     }
 }
