@@ -11,7 +11,7 @@ import SwiftUI
 struct GhibliMoviesApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView(filmsViewModel: .init())
+            FilmListView(filmsViewModel: .init())
         }
     }
 }
