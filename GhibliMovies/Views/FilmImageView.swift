@@ -8,10 +8,18 @@
 import SwiftUI
 
 struct FilmImageView: View {
-    var urlPath: String
+    var url: URL?
+    
+    init(url: URL?) {
+        self.url = url
+    }
+    
+    init(urlPath: String) {
+        self.url = URL(string: urlPath)
+    }
 
     var body: some View {
-        AsyncImage(url: URL(string: urlPath)) { phase in
+        AsyncImage(url: url) { phase in
             switch phase {
             case .empty:
                 Color(white: 0.8)
@@ -33,11 +41,14 @@ struct FilmImageView: View {
 }
 
 #Preview("banner image") {
-    FilmImageView(urlPath: MockGhibliService().fetchFilm().bannerImage)
+    let url = URL.convertAssetImage(named: "bannerImage")
+    FilmImageView(url: url)
         .frame(height: 300)
 }
 
 #Preview("poster image") {
-    FilmImageView(urlPath: MockGhibliService().fetchFilm().image)
+    let url = URL.convertAssetImage(named: "posterImage")
+    FilmImageView(url: url)
         .frame(height: 150)
 }
+
