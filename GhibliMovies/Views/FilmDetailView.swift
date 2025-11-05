@@ -51,5 +51,5 @@ struct FilmDetailView: View {
 }
 
 #Preview {
-    FilmDetailView(film: MockGhibliService().fetchFilm())
+    FilmDetailView(film: Film.example)
 }
