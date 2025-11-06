@@ -14,15 +14,37 @@ struct FilmListView: View {
     var body: some View {
         List(films) { film in
             NavigationLink(value: film) {
-                HStack {
-                    FilmImageView(urlPath: film.image)
-                        .frame(width: 100, height: 150)
-                    Text(film.title)
-                }
+                FilmRow(film: film,
+                        favoritesViewModel: favoritesViewModel)
             }
         }
         .navigationDestination(for: Film.self) { film in
             FilmDetailView(film: film)
+        }
+    }
+}
+
+private struct FilmRow: View {
+    let film: Film
+    let favoritesViewModel: FavoritesViewModel
+
+    var isFavorite: Bool {
+        return favoritesViewModel.isFavorite(filmID: film.id)
+    }
+
+    var body: some View {
+        HStack {
+            FilmImageView(urlPath: film.image)
+                .frame(width: 100, height: 150)
+            
+            Text(film.title)
+            
+            Button {
+                favoritesViewModel.toggleFavorite(filmID: film.id)
+            } label: {
+                Image(systemName: isFavorite ? "heart.fill" : "heart")
+            }
+            .buttonStyle(.plain)
         }
     }
 }
