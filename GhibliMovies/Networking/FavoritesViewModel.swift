@@ -11,15 +11,14 @@ import Observation
 @Observable
 class FavoritesViewModel {
     private var favoriteIDs: Set<String> = []
-    private let favoritesKey = "GhibliExplorer.FavoriteFilms"
+    private let storage: FavoriteStorage
 
-    func load() {
-        let array = UserDefaults.standard.stringArray(forKey: favoritesKey) ?? []
-        favoriteIDs = Set(array)
+    init(storage: FavoriteStorage = DefaultFavoriteStorage()) {
+        self.storage = storage
     }
 
-    func save() {
-        UserDefaults.standard.set(favoritesKey, forKey: favoritesKey)
+    func load() {
+        favoriteIDs = storage.load()
     }
 
     func toggleFavorite(filmID: String) {
@@ -34,5 +33,9 @@ class FavoritesViewModel {
 
     func isFavorite(filmID: String) -> Bool {
         return favoriteIDs.contains(filmID)
+    }
+
+    private func save() {
+        storage.save(favoriteIDs: favoriteIDs)
     }
 }
