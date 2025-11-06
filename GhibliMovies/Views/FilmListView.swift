@@ -28,10 +28,6 @@ private struct FilmRow: View {
     let film: Film
     let favoritesViewModel: FavoritesViewModel
 
-    var isFavorite: Bool {
-        return favoritesViewModel.isFavorite(filmID: film.id)
-    }
-
     var body: some View {
         HStack(alignment: .top) {
             FilmImageView(urlPath: film.image)
@@ -44,13 +40,8 @@ private struct FilmRow: View {
                     
                     Spacer()
                     
-                    Button {
-                        favoritesViewModel.toggleFavorite(filmID: film.id)
-                    } label: {
-                        Image(systemName: isFavorite ? "heart.fill" : "heart")
-                            .foregroundStyle(isFavorite ? Color.pink : Color.gray)
-                    }
-                    .buttonStyle(.plain)
+                    FavoriteButton(filmID: film.id,
+                                   favoritesViewModel: favoritesViewModel)
                 }
                 .padding(.bottom, 5)
 
