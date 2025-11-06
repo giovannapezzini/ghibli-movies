@@ -22,7 +22,8 @@ struct FilmsView: View {
                         Text("Loading...")
                     }
                 case .loaded(let films):
-                    FilmListView(films: films)
+                    FilmListView(films: films,
+                                 favoritesViewModel: favoritesViewModel)
                 case .error(let error):
                     Text(error)
                         .foregroundStyle(.pink)

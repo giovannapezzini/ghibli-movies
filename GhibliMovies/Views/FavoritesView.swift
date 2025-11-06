@@ -20,7 +20,8 @@ struct FavoritesView: View {
                 if films.isEmpty {
                     ContentUnavailableView("No favorites yet", systemImage: "heart")
                 } else {
-                    FilmListView(films: films)
+                    FilmListView(films: films,
+                                 favoritesViewModel: favoritesViewModel)
                 }
             }
             .navigationTitle("Favorites")
