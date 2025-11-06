@@ -68,7 +68,7 @@ struct Film: Codable, Identifiable, Equatable, Hashable {
 #Playground {
     let url = URL(string: "https://ghibliapi.vercel.app/films")!
     do {
-        let (data, response) = try await URLSession.shared.data(from: url)
+        let (data, _) = try await URLSession.shared.data(from: url)
         let result = try JSONDecoder().decode([Film].self, from: data)
         print(result)
     } catch {

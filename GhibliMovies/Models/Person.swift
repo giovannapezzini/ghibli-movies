@@ -29,7 +29,7 @@ struct Person: Codable, Identifiable, Equatable {
 #Playground {
     let url = URL(string: "https://ghibliapi.vercel.app/people/598f7048-74ff-41e0-92ef-87dc1ad980a9")!
     do {
-        let (data, response) = try await URLSession.shared.data(from: url)
+        let (data, _) = try await URLSession.shared.data(from: url)
         let result = try JSONDecoder().decode(Person.self, from: data)
         print(result)
     } catch {
