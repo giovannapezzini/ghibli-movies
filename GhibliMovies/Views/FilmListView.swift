@@ -51,6 +51,13 @@ private struct FilmRow: View {
 }
 
 #Preview {
-    FilmListView(films: [MockGhibliService().fetchFilm()],
-                 favoritesViewModel: .init(storage: MockFavoriteStorage()))
+    @State @Previewable var favorites = FavoritesViewModel(storage: MockFavoriteStorage())
+
+    NavigationStack {
+        FilmListView(films: [Film.example, Film.exampleFavorite],
+                     favoritesViewModel: favorites)
+    }
+    .task {
+        favorites.load()
+    }
 }
