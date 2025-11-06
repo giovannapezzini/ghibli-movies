@@ -113,6 +113,36 @@ struct GhibliMoviesTests {
         #expect(viewModel.state.data?.first?.title == "My Neighbor Totoro")
     }
     
+    @Test("Multiple slow searches execute all")
+    func testDebounceWithSlowMultipleSearches() async {
+        let service = MockGhibliService(mockFilms: mockFilms)
+        let viewModel = SearchFilmsViewModel(service: service)
+        
+        let searchQueries = ["tot", "totor", "totoro"]
+        var tasks: [Task<Void, Never>] = []
+        
+        for query in searchQueries {
+            // Cancel previous task
+            tasks.last?.cancel()
+            
+            let task = Task {
+                await viewModel.fetch(for: query)
+            }
+            tasks.append(task)
+            
+            // Small delay between keystrokes
+            try? await Task.sleep(for: .milliseconds(550))
+        }
+        
+        // Wait for the last task to complete
+        await tasks.last?.value
+                
+        #expect(service.searchFilmCallCount == 3, "all searchs should execute")
+        #expect(service.lastSearchTerm == "totoro", "Should search for the final query")
+        #expect(viewModel.state.data?.count == 1)
+        #expect(viewModel.state.data?.first?.title == "My Neighbor Totoro")
+    }
+    
     // MARK: - Mock
     class MockGhibliService: GhibliService, @unchecked Sendable {
         let mockFilms: [Film]
