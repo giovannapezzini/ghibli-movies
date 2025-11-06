@@ -9,9 +9,9 @@ import Foundation
 import Testing
 @testable import GhibliMovies
 
+@MainActor
 struct GhibliMoviesTests {
     
-    @MainActor
     @Test func testInitialState() async {
         let service = MockGhibliService(mockFilms: mockFilms)
         let viewModel = SearchFilmsViewModel(service: service)
@@ -25,7 +25,6 @@ struct GhibliMoviesTests {
         }
     }
     
-    @MainActor
     @Test("Search with query filters results")
     func testSearchWithQuery() async {
         let service = MockGhibliService(mockFilms: mockFilms)
@@ -36,7 +35,6 @@ struct GhibliMoviesTests {
         #expect(viewModel.state.data?.first?.title == "My Neighbor Totoro")
     }
 
-    @MainActor
     @Test("Search result gives error")
     func testSearchWithError() async {
         let service = MockGhibliService(mockFilms: mockFilms,
