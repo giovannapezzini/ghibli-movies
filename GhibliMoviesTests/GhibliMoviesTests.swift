@@ -36,11 +36,28 @@ struct GhibliMoviesTests {
         #expect(viewModel.state.data?.first?.title == "My Neighbor Totoro")
     }
 
+    @MainActor
+    @Test("Search result gives error")
+    func testSearchWithError() async throws {
+        let service = MockGhibliService(mockFilms: mockFilms,
+                                        shouldThrowError: true)
+        let viewModel = SearchFilmsViewModel(service: service)
+        
+        await viewModel.fetch(for: "Totoro")
+        
+        #expect(viewModel.state.error != nil)
+    }
+
     // MARK: - Mock
     struct MockGhibliService: GhibliService {
         let mockFilms: [Film]
-        let shouldThrowError: Bool = false
+        let shouldThrowError: Bool
         
+        init(mockFilms: [Film], shouldThrowError: Bool = false) {
+            self.mockFilms = mockFilms
+            self.shouldThrowError = shouldThrowError
+        }
+
         func fetchFilms() async throws -> [Film] {
             if shouldThrowError {
                 throw APIError.networkError(NSError(domain: "Test", code: -1))
