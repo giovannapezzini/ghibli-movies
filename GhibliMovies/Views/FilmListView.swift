@@ -19,7 +19,8 @@ struct FilmListView: View {
             }
         }
         .navigationDestination(for: Film.self) { film in
-            FilmDetailView(film: film)
+            FilmDetailView(film: film,
+                           favoritesViewModel: favoritesViewModel)
         }
     }
 }
