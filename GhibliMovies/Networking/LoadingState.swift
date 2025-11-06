@@ -5,7 +5,7 @@
 //  Created by giovanna pezzini on 2025/11/06.
 //
 
-enum LoadingState<T> {
+enum LoadingState<T: Equatable>: Equatable {
     case idle
     case loading
     case loaded(T)

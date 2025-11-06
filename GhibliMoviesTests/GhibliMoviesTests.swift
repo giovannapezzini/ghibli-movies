@@ -17,12 +17,7 @@ struct GhibliMoviesTests {
         let viewModel = SearchFilmsViewModel(service: service)
         
         #expect(viewModel.state.data == nil)
-        
-        if case .idle = viewModel.state {
-            
-        } else {
-            Issue.record("Expected idle state")
-        }
+        #expect(viewModel.state == .idle)
     }
     
     @Test("Search with query filters results")
