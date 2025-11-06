@@ -46,21 +46,49 @@ struct GhibliMoviesTests {
         #expect(viewModel.state.error != nil)
     }
 
+    @Test("Task cancellation after API call prevents state update")
+    func testCancellationAfterAPICall() async {
+        let service = MockGhibliService(mockFilms: mockFilms,
+                                        fetchDelay: .milliseconds(100))
+        let viewModel = SearchFilmsViewModel(service: service)
+        
+        let task = Task {
+            await viewModel.fetch(for: "Totoro")
+        }
+        try? await Task.sleep(for: .milliseconds(550))
+        task.cancel()
+        
+        await task.value
+        
+        #expect(service.searchFilmCallCount == 1)
+        #expect(service.lastSearchTerm == "Totoro")
+        #expect(viewModel.state.error != nil)
+    }
+
     // MARK: - Mock
-    struct MockGhibliService: GhibliService {
+    class MockGhibliService: GhibliService, @unchecked Sendable {
         let mockFilms: [Film]
+        let fetchDelay: Duration
         let shouldThrowError: Bool
         
-        init(mockFilms: [Film], shouldThrowError: Bool = false) {
+        init(mockFilms: [Film],
+             fetchDelay: Duration = .zero,
+             shouldThrowError: Bool = false) {
             self.mockFilms = mockFilms
+            self.fetchDelay = fetchDelay
             self.shouldThrowError = shouldThrowError
         }
 
         func fetchFilms() async throws -> [Film] {
+            
             if shouldThrowError {
                 throw APIError.networkError(NSError(domain: "Test", code: -1))
             }
             
+            if fetchDelay > .zero {
+                try? await Task.sleep(for: fetchDelay)
+            }
+
             return mockFilms
         }
         
@@ -68,11 +96,22 @@ struct GhibliMoviesTests {
             return Person(id: "", name: "", gender: "", age: "", eyeColor: "", hairColor: "", films: [], species: "", url: "")
         }
         
+        private(set) var searchFilmCallCount = 0
+        private(set) var lastSearchTerm: String = ""
         func searchFilm(_ searchTerm: String) async throws -> [Film] {
+            searchFilmCallCount += 1
+            lastSearchTerm = searchTerm
+            
             if shouldThrowError {
                 throw APIError.networkError(NSError(domain: "Test", code: -1))
             }
             
+            if fetchDelay > .zero {
+                try? await Task.sleep(for: fetchDelay)
+            }
+            
+            try Task.checkCancellation()
+
             if searchTerm.isEmpty {
                 return mockFilms
             }
