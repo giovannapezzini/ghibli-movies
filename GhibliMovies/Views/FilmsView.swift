@@ -31,9 +31,6 @@ struct FilmsView: View {
             }
             .navigationTitle("Ghibli Movies")
         }
-        .task {
-            await filmsViewModel.fetch()
-        }
     }
 }
 
