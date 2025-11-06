@@ -22,15 +22,15 @@ class SearchFilmsViewModel {
     func fetch(for searchTerm: String) async {
         currentSearchTerm = searchTerm
 
-        try? await Task.sleep(for: .milliseconds(500))
-        guard !Task.isCancelled else { return }
-
         guard !searchTerm.isEmpty else {
             state = .idle
             return
         }
 
         state = .loading
+
+        try? await Task.sleep(for: .milliseconds(500))
+        guard !Task.isCancelled else { return }
 
         do {
             let films = try await service.searchFilm(searchTerm)
