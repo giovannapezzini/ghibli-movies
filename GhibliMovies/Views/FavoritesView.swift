@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct FavoritesView: View {
+    let favoritesViewModel: FavoritesViewModel
     let filmsViewModel: FilmsViewModel
 
     // TODO: Get favorites
@@ -28,5 +29,6 @@ struct FavoritesView: View {
 }
 
 #Preview {
-    FavoritesView(filmsViewModel: .init(service: MockGhibliService()))
+    FavoritesView(favoritesViewModel: .init(storage: MockFavoriteStorage()),
+                  filmsViewModel: .init(service: MockGhibliService()))
 }

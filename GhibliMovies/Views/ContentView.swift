@@ -8,15 +8,18 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var favoritesViewModel = FavoritesViewModel()
     @State private var filmsViewModel = FilmsViewModel()
 
     var body: some View {
         TabView {
             Tab("Movies", systemImage: "movieclapper") {
-                FilmsView(filmsViewModel: filmsViewModel)
+                FilmsView(favoritesViewModel: favoritesViewModel,
+                          filmsViewModel: filmsViewModel)
             }
             Tab("Favorites", systemImage: "heart") {
-                FavoritesView(filmsViewModel: filmsViewModel)
+                FavoritesView(favoritesViewModel: favoritesViewModel,
+                              filmsViewModel: filmsViewModel)
             }
             Tab("Settings", systemImage: "gear") {
                 SettingsView()
