@@ -12,7 +12,7 @@ import Testing
 struct GhibliMoviesTests {
     
     @MainActor
-    @Test func testInitialState() async throws {
+    @Test func testInitialState() async {
         let service = MockGhibliService(mockFilms: mockFilms)
         let viewModel = SearchFilmsViewModel(service: service)
         
@@ -27,7 +27,7 @@ struct GhibliMoviesTests {
     
     @MainActor
     @Test("Search with query filters results")
-    func testSearchWithQuery() async throws {
+    func testSearchWithQuery() async {
         let service = MockGhibliService(mockFilms: mockFilms)
         let viewModel = SearchFilmsViewModel(service: service)
         
@@ -38,7 +38,7 @@ struct GhibliMoviesTests {
 
     @MainActor
     @Test("Search result gives error")
-    func testSearchWithError() async throws {
+    func testSearchWithError() async {
         let service = MockGhibliService(mockFilms: mockFilms,
                                         shouldThrowError: true)
         let viewModel = SearchFilmsViewModel(service: service)
