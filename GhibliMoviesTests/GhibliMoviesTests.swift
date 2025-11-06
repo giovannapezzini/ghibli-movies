@@ -35,12 +35,12 @@ struct GhibliMoviesTests {
         
         #expect(viewModel.state.data?.first?.title == "My Neighbor Totoro")
     }
-    
+
+    // MARK: - Mock
     struct MockGhibliService: GhibliService {
         let mockFilms: [Film]
         let shouldThrowError: Bool = false
         
-        // MARK: Protocol conformance
         func fetchFilms() async throws -> [Film] {
             if shouldThrowError {
                 throw APIError.networkError(NSError(domain: "Test", code: -1))
@@ -68,7 +68,7 @@ struct GhibliMoviesTests {
         }
     }
     
-    // MARK: Test data
+    // MARK: - Test data
     let mockFilms = [
         Film(id: "1",
              title: "My Neighbor Totoro",
