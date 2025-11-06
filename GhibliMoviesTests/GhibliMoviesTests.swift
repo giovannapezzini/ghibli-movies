@@ -60,6 +60,27 @@ struct GhibliMoviesTests {
         #expect(viewModel.state.error != nil)
     }
 
+    @Test("Task is not fetching data too frequently")
+    func testDebounceTiming() async {
+        let service = MockGhibliService(mockFilms: mockFilms,
+                                        fetchDelay: .milliseconds(100))
+        let viewModel = SearchFilmsViewModel(service: service)
+        
+        let task = Task {
+            await viewModel.fetch(for: "Totoro")
+        }
+        
+        // Cancel before debounce timing of 500ms is over
+        try? await Task.sleep(for: .milliseconds(450))
+        task.cancel()
+        
+        await task.value
+        
+        #expect(service.searchFilmCallCount == 0)
+        #expect(service.lastSearchTerm == "")
+        #expect(viewModel.state == .idle)
+    }
+
     // MARK: - Mock
     class MockGhibliService: GhibliService, @unchecked Sendable {
         let mockFilms: [Film]
