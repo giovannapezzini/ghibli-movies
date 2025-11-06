@@ -10,6 +10,7 @@ import SwiftUI
 struct ContentView: View {
     @State private var favoritesViewModel = FavoritesViewModel()
     @State private var filmsViewModel = FilmsViewModel()
+    @State private var searchFilmsViewModel = SearchFilmsViewModel()
 
     var body: some View {
         TabView {
@@ -25,7 +26,8 @@ struct ContentView: View {
                 SettingsView()
             }
             Tab(role: .search) {
-                SearchView()
+                SearchView(favoritesViewModel: favoritesViewModel,
+                           searchFilmsViewModel: searchFilmsViewModel)
             }
         }
         .task {
