@@ -33,20 +33,37 @@ private struct FilmRow: View {
     }
 
     var body: some View {
-        HStack {
+        HStack(alignment: .top) {
             FilmImageView(urlPath: film.image)
                 .frame(width: 100, height: 150)
             
-            Text(film.title)
-            
-            Button {
-                favoritesViewModel.toggleFavorite(filmID: film.id)
-            } label: {
-                Image(systemName: isFavorite ? "heart.fill" : "heart")
-                    .foregroundStyle(isFavorite ? Color.pink : Color.gray)
+            VStack(alignment: .leading) {
+                HStack {
+                    Text(film.title)
+                        .bold()
+                    
+                    Spacer()
+                    
+                    Button {
+                        favoritesViewModel.toggleFavorite(filmID: film.id)
+                    } label: {
+                        Image(systemName: isFavorite ? "heart.fill" : "heart")
+                            .foregroundStyle(isFavorite ? Color.pink : Color.gray)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.bottom, 5)
+
+                Text("Directed by \(film.director)")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                
+                Text("Released: \(film.releaseYear)")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
             }
-            .buttonStyle(.plain)
         }
+        .padding(.top, 5)
     }
 }
 
