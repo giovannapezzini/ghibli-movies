@@ -8,11 +8,13 @@
 import SwiftUI
 
 struct FilmsView: View {
+    let filmsViewModel: FilmsViewModel
+
     var body: some View {
         Text("Films")
     }
 }
 
 #Preview {
-    FilmsView()
+    FilmsView(filmsViewModel: .init(service: MockGhibliService()))
 }

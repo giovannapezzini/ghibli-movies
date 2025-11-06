@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct FilmListView: View {
-    var filmsViewModel: FilmsViewModel
+    let filmsViewModel: FilmsViewModel
 
     var body: some View {
         NavigationStack {
