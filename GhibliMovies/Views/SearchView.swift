@@ -8,8 +8,13 @@
 import SwiftUI
 
 struct SearchView: View {
+    @State private var text: String = ""
+
     var body: some View {
-        Text("Search")
+        NavigationStack {
+            Text("Search")
+                .searchable(text: $text)
+        }
     }
 }
 
