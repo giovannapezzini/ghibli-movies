@@ -28,6 +28,9 @@ struct ContentView: View {
                 SearchView()
             }
         }
+        .task {
+            favoritesViewModel.load()
+        }
     }
 }
 
