@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  FilmList.swift
 //  GhibliMovies
 //
 //  Created by giovanna pezzini on 2025/10/31.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct FilmListView: View {
+struct FilmList: View {
     let films: [Film]
     let favoritesViewModel: FavoritesViewModel
 
@@ -61,10 +61,10 @@ private struct FilmRow: View {
 
 #Preview {
     @State @Previewable var favorites = FavoritesViewModel(storage: MockFavoriteStorage())
-
+    
     NavigationStack {
-        FilmListView(films: [Film.example, Film.exampleFavorite],
-                     favoritesViewModel: favorites)
+        FilmList(films: [Film.example, Film.exampleFavorite],
+                 favoritesViewModel: favorites)
     }
     .task {
         favorites.load()

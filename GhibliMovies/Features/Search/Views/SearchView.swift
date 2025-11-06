@@ -21,8 +21,8 @@ struct SearchView: View {
                 case .loading:
                     ProgressView()
                 case .loaded(let films):
-                    FilmListView(films: films,
-                                 favoritesViewModel: favoritesViewModel)
+                    FilmList(films: films,
+                             favoritesViewModel: favoritesViewModel)
                 case .error(let error):
                     Text(error)
                 }
