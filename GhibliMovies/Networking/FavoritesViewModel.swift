@@ -10,7 +10,7 @@ import Observation
 
 @Observable
 class FavoritesViewModel {
-    private var favoriteIDs: Set<String> = []
+    private(set) var favoriteIDs: Set<String> = []
     private let storage: FavoriteStorage
 
     init(storage: FavoriteStorage = DefaultFavoriteStorage()) {
