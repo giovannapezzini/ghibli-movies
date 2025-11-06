@@ -43,6 +43,7 @@ private struct FilmRow: View {
                 favoritesViewModel.toggleFavorite(filmID: film.id)
             } label: {
                 Image(systemName: isFavorite ? "heart.fill" : "heart")
+                    .foregroundStyle(isFavorite ? Color.pink : Color.gray)
             }
             .buttonStyle(.plain)
         }
