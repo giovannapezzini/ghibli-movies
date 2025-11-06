@@ -81,6 +81,38 @@ struct GhibliMoviesTests {
         #expect(viewModel.state == .idle)
     }
 
+    @Test("Multiple rapid searches only execute the last one")
+    func testDebounceWithMultipleSearches() async {
+        let service = MockGhibliService(mockFilms: mockFilms)
+        
+        let viewModel = SearchFilmsViewModel(service: service)
+        
+        // Simulate rapid typing: "t", "to", "tot", "toto", "totor", "totoro"
+        let searchQueries = ["t", "to", "tot", "toto", "totor", "totoro"]
+        var tasks: [Task<Void, Never>] = []
+        
+        for query in searchQueries {
+            // Cancel previous task
+            tasks.last?.cancel()
+            
+            let task = Task {
+                await viewModel.fetch(for: query)
+            }
+            tasks.append(task)
+            
+            // Small delay between keystrokes
+            try? await Task.sleep(for: .milliseconds(50)) // shorter then 500ms debounce rate
+        }
+        
+        // Wait for the last task to complete
+        await tasks.last?.value
+        
+        #expect(service.searchFilmCallCount == 1, "Only the final search should execute")
+        #expect(service.lastSearchTerm == "totoro", "Should search for the final query")
+        #expect(viewModel.state.data?.count == 1)
+        #expect(viewModel.state.data?.first?.title == "My Neighbor Totoro")
+    }
+    
     // MARK: - Mock
     class MockGhibliService: GhibliService, @unchecked Sendable {
         let mockFilms: [Film]
