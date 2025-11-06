@@ -15,8 +15,14 @@ struct FavoritesView: View {
 
     var body: some View {
         NavigationStack {
-            FilmListView(films: films)
-                .navigationTitle("Favorites")
+            Group {
+                if films.isEmpty {
+                    ContentUnavailableView("No favorites yet", systemImage: "heart")
+                } else {
+                    FilmListView(films: films)
+                }
+            }
+            .navigationTitle("Favorites")
         }
     }
 }
