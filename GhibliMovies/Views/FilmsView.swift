@@ -12,8 +12,22 @@ struct FilmsView: View {
 
     var body: some View {
         NavigationStack {
-            FilmListView(filmsViewModel: filmsViewModel)
-                .navigationTitle("Ghibli Movies")
+            Group {
+                switch filmsViewModel.state {
+                case .idle:
+                    Text("No films yet.")
+                case .loading:
+                    ProgressView {
+                        Text("Loading...")
+                    }
+                case .loaded(let films):
+                    FilmListView(films: films)
+                case .error(let error):
+                    Text(error)
+                        .foregroundStyle(.pink)
+                }
+            }
+            .navigationTitle("Ghibli Movies")
         }
         .task {
             await filmsViewModel.fetch()

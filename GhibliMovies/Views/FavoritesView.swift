@@ -10,8 +10,14 @@ import SwiftUI
 struct FavoritesView: View {
     let filmsViewModel: FilmsViewModel
 
+    // TODO: Get favorites
+    var films: [Film] = []
+
     var body: some View {
-        Text("Favorites")
+        NavigationStack {
+            FilmListView(films: films)
+                .navigationTitle("Favorites")
+        }
     }
 }
 
