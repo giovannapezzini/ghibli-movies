@@ -16,6 +16,6 @@ struct DefaultFavoriteStorage: FavoriteStorage {
     }
 
     func save(favoriteIDs: Set<String>) {
-        UserDefaults.standard.set(favoritesKey, forKey: favoritesKey)
+        UserDefaults.standard.set(Array(favoriteIDs), forKey: favoritesKey)
     }
 }
