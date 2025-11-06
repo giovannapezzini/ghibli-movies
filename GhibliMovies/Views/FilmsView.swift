@@ -11,7 +11,13 @@ struct FilmsView: View {
     let filmsViewModel: FilmsViewModel
 
     var body: some View {
-        Text("Films")
+        NavigationStack {
+            FilmListView(filmsViewModel: filmsViewModel)
+                .navigationTitle("Ghibli Movies")
+        }
+        .task {
+            await filmsViewModel.fetch()
+        }
     }
 }
 
