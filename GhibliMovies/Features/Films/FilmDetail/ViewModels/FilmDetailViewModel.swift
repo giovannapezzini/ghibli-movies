@@ -26,7 +26,7 @@ class FilmDetailViewModel {
         do {
             var loadedPeople: [Person] = []
 
-            try await withThrowingTaskGroup(of: Person.self) { group in
+            try await withThrowingTaskGroup(of: Person?.self) { group in
                 for person in film.people {
                     group.addTask {
                         try await self.service.fetchPerson(from: person)
@@ -34,7 +34,7 @@ class FilmDetailViewModel {
                 }
                 
                 for try await person in group {
-                    loadedPeople.append(person)
+                    if let person { loadedPeople.append(person) }
                 }
             }
             

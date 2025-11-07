@@ -34,9 +34,9 @@ struct MockGhibliService: GhibliService {
         return data.films
     }
 
-    func fetchPerson(from urlString: String) async throws -> Person {
+    func fetchPerson(from urlString: String) async throws -> Person? {
         let data = try loadSampleData()
-        return data.people.first!
+        return data.people.first
     }
 
     func searchFilm(_ searchTerm: String) async throws -> [Film] {

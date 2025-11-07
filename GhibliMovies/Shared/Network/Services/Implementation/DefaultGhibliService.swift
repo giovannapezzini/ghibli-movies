@@ -33,12 +33,18 @@ struct DefaultGhibliService: GhibliService {
         return try await fetch(from: "https://ghibliapi.vercel.app/films")
     }
 
-    func fetchPerson(from urlString: String) async throws -> Person {
+    func fetchPerson(from urlString: String) async throws -> Person? {
+        guard isValidPersonURL(urlString: urlString) else { return nil }
         return try await fetch(from: urlString)
     }
 
     func searchFilm(_ searchTerm: String) async throws -> [Film] {
         let allFilms = try await fetchFilms()
         return allFilms.filter { $0.title.localizedStandardContains(searchTerm) }
+    }
+
+    private func isValidPersonURL(urlString: String) -> Bool {
+        let baseURL = "https://ghibliapi.vercel.app/people/"
+        return urlString.count > baseURL.count
     }
 }
