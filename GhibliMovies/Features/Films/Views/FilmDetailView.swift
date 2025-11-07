@@ -22,11 +22,22 @@ struct FilmDetailView: View {
 
                 VStack(alignment: .leading) {
                     Text(film.title)
+                        .font(.title)
+                        .bold()
+                    
+                    FilmDetailInfoView(film: film)
                     
                     Divider()
                     
+                    Text("Description")
+                        .font(.headline)
+                    
+                    Text(film.description)
+
+                    Divider()
+                    
                     Text("Characters")
-                        .font(.title3)
+                        .font(.headline)
                     
                     switch filmDetailViewModel.state {
                     case .idle:
