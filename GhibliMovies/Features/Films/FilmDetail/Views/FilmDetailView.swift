@@ -14,48 +14,48 @@ struct FilmDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack {
-                FilmImage(urlPath: film.bannerImage)
-                    .frame(height: 300)
-                    .clipped()
-                    .containerRelativeFrame(.horizontal)
-
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(film.title)
-                        .font(.title)
-                        .bold()
-                    
-                    FilmDetailInfoView(film: film)
-                    
-                    Divider()
-                    
-                    Text("Description")
-                        .font(.headline)
-                    
-                    Text(film.description)
-
-                    Divider()
-                    
-                    Text("Characters")
-                        .font(.headline)
-                    
-                    switch filmDetailViewModel.state {
-                    case .idle:
-                        EmptyView()
-                    case .loading:
-                        ProgressView()
-                    case .loaded(let people):
-                        ForEach(people) { person in
-                            Text(person.name)
-                        }
-                    case .error(let error):
-                        Text(error)
-                            .foregroundStyle(.pink)
+            FilmImage(urlPath: film.bannerImage)
+                .frame(height: 400)
+                .clipped()
+                .ignoresSafeArea(.container, edges: .top)
+                .containerRelativeFrame(.horizontal)
+            
+            VStack(alignment: .leading, spacing: 10) {
+                Text(film.title)
+                    .font(.title)
+                    .bold()
+                
+                FilmDetailInfoView(film: film)
+                
+                Divider()
+                
+                Text("Description")
+                    .font(.headline)
+                
+                Text(film.description)
+                
+                Divider()
+                
+                Text("Characters")
+                    .font(.headline)
+                
+                switch filmDetailViewModel.state {
+                case .idle:
+                    EmptyView()
+                case .loading:
+                    ProgressView()
+                case .loaded(let people):
+                    ForEach(people) { person in
+                        Text(person.name)
                     }
+                case .error(let error):
+                    Text(error)
+                        .foregroundStyle(.pink)
                 }
-                .padding()
             }
+            .padding()
         }
+        .ignoresSafeArea(.container, edges: .top)
         .toolbar {
             FavoriteButton(filmID: film.id,
                            favoritesViewModel: favoritesViewModel)
