@@ -18,6 +18,7 @@ struct FilmList: View {
                         favoritesViewModel: favoritesViewModel)
             }
         }
+        .scrollContentBackground(.hidden)
         .navigationDestination(for: Film.self) { film in
             FilmDetailView(film: film,
                            favoritesViewModel: favoritesViewModel)

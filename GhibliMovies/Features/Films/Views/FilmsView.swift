@@ -30,11 +30,21 @@ struct FilmsView: View {
                 }
             }
             .navigationTitle("Ghibli Movies")
+            .setBackgroundImage()
         }
     }
 }
 
 #Preview {
-    FilmsView(favoritesViewModel: .init(storage: MockFavoriteStorage()),
-              filmsViewModel: .init(service: MockGhibliService()))
+    @Previewable @State var favorites = FavoritesViewModel(storage: MockFavoriteStorage())
+    @Previewable @State var films = FilmsViewModel(service: MockGhibliService())
+
+    NavigationStack {
+        FilmsView(favoritesViewModel: favorites,
+                  filmsViewModel: films)
+    }
+    .task {
+        await films.fetch()
+        favorites.load()
+    }
 }

@@ -15,11 +15,11 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text("Display")
-                } footer: {
-                    Text("Choose how the app appears. System follows your device's Light/Dark Mode.")
                 }
             }
+            .scrollContentBackground(.hidden)
             .navigationTitle("Settings")
+            .setBackgroundImage()
         }
     }
 }
