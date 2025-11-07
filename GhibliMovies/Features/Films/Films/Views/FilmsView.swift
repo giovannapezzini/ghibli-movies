@@ -30,6 +30,7 @@ struct FilmsView: View {
                 }
             }
             .navigationTitle("Ghibli Movies")
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .setBackgroundImage()
         }
     }
