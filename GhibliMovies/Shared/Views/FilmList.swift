@@ -32,7 +32,7 @@ private struct FilmRow: View {
 
     var body: some View {
         HStack(alignment: .top) {
-            FilmImageView(urlPath: film.image)
+            FilmImage(urlPath: film.image)
                 .frame(width: 100, height: 150)
             
             VStack(alignment: .leading) {

@@ -1,5 +1,5 @@
 //
-//  FilmImageView.swift
+//  FilmImage.swift
 //  GhibliMovies
 //
 //  Created by giovanna pezzini on 2025/11/03.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct FilmImageView: View {
+struct FilmImage: View {
     var url: URL?
     
     init(url: URL?) {
@@ -42,13 +42,13 @@ struct FilmImageView: View {
 
 #Preview("banner image") {
     let url = URL.convertAssetImage(named: "bannerImage")
-    FilmImageView(url: url)
+    FilmImage(url: url)
         .frame(height: 300)
 }
 
 #Preview("poster image") {
     let url = URL.convertAssetImage(named: "posterImage")
-    FilmImageView(url: url)
+    FilmImage(url: url)
         .frame(height: 150)
 }
 

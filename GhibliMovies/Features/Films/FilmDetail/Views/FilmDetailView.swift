@@ -15,7 +15,7 @@ struct FilmDetailView: View {
     var body: some View {
         ScrollView {
             VStack {
-                FilmImageView(urlPath: film.bannerImage)
+                FilmImage(urlPath: film.bannerImage)
                     .frame(height: 300)
                     .clipped()
                     .containerRelativeFrame(.horizontal)
