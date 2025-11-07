@@ -20,7 +20,7 @@ struct FilmDetailView: View {
                     .clipped()
                     .containerRelativeFrame(.horizontal)
 
-                VStack(alignment: .leading) {
+                VStack(alignment: .leading, spacing: 10) {
                     Text(film.title)
                         .font(.title)
                         .bold()
