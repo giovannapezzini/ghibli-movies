@@ -36,27 +36,7 @@ struct FilmDetailView: View {
                 
                 Divider()
                 
-                Text("Characters")
-                    .font(.headline)
-                
-                switch filmDetailViewModel.state {
-                case .idle:
-                    EmptyView()
-                case .loading:
-                    ProgressView()
-                case .loaded(let people):
-                    if people.isEmpty {
-                        Text("No info available")
-                            .foregroundColor(.secondary)
-                    } else {
-                        ForEach(people) { person in
-                            Text(person.name)
-                        }
-                    }
-                case .error(let error):
-                    Text(error)
-                        .foregroundStyle(.pink)
-                }
+                FilmDetailCharactersView(filmDetailViewModel: filmDetailViewModel)
             }
             .padding()
         }
