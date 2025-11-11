@@ -76,9 +76,10 @@ struct GhibliMoviesTests {
         
         await task.value
         
+        /// `.loading` state is set before the debounce delay to show the spinner, but we intentionally avoid calling the service.
+        #expect(viewModel.state == .loading)
         #expect(service.searchFilmCallCount == 0)
         #expect(service.lastSearchTerm == "")
-        #expect(viewModel.state == .idle)
     }
 
     @Test("Multiple rapid searches only execute the last one")
