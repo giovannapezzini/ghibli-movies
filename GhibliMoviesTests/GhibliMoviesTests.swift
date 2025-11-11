@@ -171,8 +171,16 @@ struct GhibliMoviesTests {
             return mockFilms
         }
         
-        func fetchPerson(from urlString: String) async throws -> Person {
-            return Person(id: "", name: "", gender: "", age: "", eyeColor: "", hairColor: "", films: [], species: "", url: "")
+        func fetchPerson(from urlString: String) async throws -> Person? {
+            return Person(id: "",
+                          name: "",
+                          gender: "",
+                          age: "",
+                          eyeColor: "",
+                          hairColor: "",
+                          films: [],
+                          species: "",
+                          url: "")
         }
         
         private(set) var searchFilmCallCount = 0
